@@ -1,0 +1,75 @@
+/* styles.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .glass-modern {
+        @apply bg-white/80 backdrop-blur-xl border-b border-brand-blue/5 shadow-sm;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar - Minimal & Light */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fdfbf7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0B1B3D;
+}
+
+/* Animations */
+@keyframes scrollLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+}
+
+.animate-scroll-line {
+    animation: scrollLine 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+.animate-spin-slow {
+    animation: spin 20s linear infinite;
+}
+
+/* Reveal Animations - Smooth & Professional */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animation-delay-100 { transition-delay: 100ms; }
+.animation-delay-200 { transition-delay: 200ms; }
+.animation-delay-300 { transition-delay: 300ms; }
+.animation-delay-400 { transition-delay: 400ms; }
+.animation-delay-500 { transition-delay: 500ms; }
+
+/* Custom input focused placeholder styles */
+input:focus::placeholder,
+textarea:focus::placeholder {
+    color: transparent;
+}
